@@ -6,7 +6,7 @@ where next?
 
 What view gives you (the details are in quest.py):
   view.here            where the party is
-  view.neighbors       the places you can walk to today
+  view.neighbors       the places you can walk to today 
   view.level, view.exp, view.exp_next, view.items, view.day, view.days_left
   view.known           {name: PlaceInfo} for every place you have seen. A PlaceInfo has
                        .name .kind .level .visited .cleared
@@ -37,14 +37,17 @@ class Policy:
                 continue          # skip where you are, and places you cannot enter yet
             # TODO 1: if p is worth going to, add it:  targets.append(p)
             #         Hint: p.visited, p.kind and p.cleared tell you what you need.
+            if not p.visited or (p.kind in ["dungeon", "event", "gate"] and not p.cleared):
+                targets.append(p)
 
         # Step 2. Keep the ones you can walk to, and go to the nearest.
-        # TODO 2: delete the "# " (hash and space) at the start of the 4 lines below.
+        # TODO 2: delete the "# " (hash and sp  ace) at the start of the 4 lines below.
         #         In VS Code: select the 4 lines and press Ctrl+/ (Cmd+/ on a Mac).
-        # reachable = [p for p in targets if view.path_to(p.name)]
-        # if reachable:
-        #     best = min(reachable, key=lambda p: len(view.path_to(p.name)))
-        #     return view.path_to(best.name)[0]
+
+        reachable = [p for p in targets if view.path_to(p.name)]
+        if reachable:
+            best = min(reachable, key=lambda p: len(view.path_to(p.name)))
+            return view.path_to(best.name)[0]
 
         # Step 3. Nothing worth visiting? The party is too weak for the next boss, so grind for
         #         EXP and come back stronger (slide "Progress over the run"). farm() does it.
